@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/agents/main.py
+src/api/__init__.py
+src/firstagent.egg-info/PKG-INFO
+src/firstagent.egg-info/SOURCES.txt
+src/firstagent.egg-info/dependency_links.txt
+src/firstagent.egg-info/requires.txt
+src/firstagent.egg-info/top_level.txt

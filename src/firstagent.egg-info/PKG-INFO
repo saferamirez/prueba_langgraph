@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: firstagent
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: langchain>=1.0.0a10
+Requires-Dist: langchain-openai>=1.0.0a3
+Requires-Dist: langgraph>=1.0.0a4
