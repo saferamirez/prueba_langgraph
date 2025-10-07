@@ -1,6 +1,10 @@
 from typing import TypedDict
 from langgraph.graph import MessagesState
 from langchain_core.messages import AIMessage 
+from langchain.chat_models import init_chat_model
+import random
+
+llm = init_chat_model("gpt-4o", temperature=1)
 
 class State(MessagesState):
     customer_name: str
@@ -13,15 +17,18 @@ print(customer_name)
 
 
 def node_1(state: State):
+    new_state: State = {}
     if state.get("customer_name") is None:
-        return {
-          "customer_name": "John Doe"
-        }
+        new_state["customer_name"] = "John Doe"
     else:
-      ai_msg = AIMessage(content="Mensa de la AI")
-      return {
-        "messages": [ai_msg]
-      }
+      new_state["my_age"] = random.randint(20, 30)
+
+    history = state["messages"]
+    ai_message = llm.invoke(history)
+    new_state["messages"] = [ai_message]
+    print(new_state)
+    return new_state
+    
 
 
 from langgraph.graph import StateGraph, START, END
